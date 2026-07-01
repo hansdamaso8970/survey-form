@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maestro Gear - Customer Survey</title>
+    <style>
+        :root {
+            --bg-color: #1a1a1a;
+            --container-bg: #2d2d2d;
+            --accent-color: #d4af37; /* Metallic Gold */
+            --text-light: #f5f5f5;
+            --text-muted: #b3b3b3;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .form-container {
+            background: var(--container-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            max-width: 600px;
+            width: 100%;
+            border-top: 5px solid var(--accent-color);
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--accent-color);
+            margin-top: 0;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-light);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: #1e1e1e;
+            border: 1px solid #444;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+            color: var(--text-light);
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--accent-color);
+            outline: none;
+        }
+
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .radio-item, .checkbox-item {
+            display: flex;
+            align-items: center;
+            font-weight: normal;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .radio-item input, .checkbox-item input {
+            margin-right: 12px;
+            accent-color: var(--accent-color);
+            transform: scale(1.1);
+        }
+
+        .radio-item:hover, .checkbox-item:hover {
+            color: var(--text-light);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        button[type="submit"] {
+            background-color: var(--accent-color);
+            color: #111;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #f7cf43;
+            transform: translateY(-1px);
+        }
+
+        button[type="reset"] {
+            background-color: #444;
+            color: var(--text-light);
+        }
+
+        button[type="reset"]:hover {
+            background-color: #555;
+        }
+
+        #status-message {
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Maestro Gear Shop</h2>
+    <div class="subtitle">Help us fine-tune your musical experience</div>
+    
+    <form id="musicSurveyForm" action="https://script.google.com/macros/s/AKfycbyUei7XotcP8HmIcXeG_uMzXSmo4DdHcreIVs4jKR5kSvUM6nrkt2iR12BNZK20Xh5ccw/exec" method="POST">
+        
+        <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" name="FullName" required placeholder="John Doe">
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="Email" required placeholder="johndoe@maestrogear.com">
+        </div>
+
+        <div class="form-group">
+            <label>Primary Instrument Group *</label>
+            <div class="radio-group">
+                <label class="radio-item"><input type="radio" name="InstrumentGroup" value="Strings/Guitars" required> Stringed Instruments (Guitars, Bass, Violins)</label>
+                <label class="radio-item"><input type="radio" name="InstrumentGroup" value="Keys/Pianos"> Keyboards & Pianos</label>
+                <label class="radio-item"><input type="radio" name="InstrumentGroup" value="Drums/Percussion"> Drums & Percussion</label>
+                <label class="radio-item"><input type="radio" name="InstrumentGroup" value="Winds/Other"> Woodwinds, Brass, & Audio Gear</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>What brands do you currently own or prefer? (Select all that apply)</label>
+            <div class="checkbox-group">
+                <label class="checkbox-item"><input type="checkbox" name="brands" value="Fender/Gibson"> Fender / Gibson</label>
+                <label class="checkbox-item"><input type="checkbox" name="brands" value="Yamaha/Roland"> Yamaha / Roland</label>
+                <label class="checkbox-item"><input type="checkbox" name="brands" value="Ibanez/Pearl"> Ibanez / Pearl</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="ageGroup">Your Musical Experience Level *</label>
+            <select id="ageGroup" name="ExperienceLevel" required>
+                <option value="" disabled selected>Choose your experience level</option>
+                <option value="Beginner">Beginner (Just starting out)</option>
+                <option value="Intermediate">Intermediate (Gaining gig/playing experience)</option>
+                <option value="Advanced/Pro">Advanced / Professional Musician</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="comments">What instruments or gear items are you looking to buy next?</label>
+            <textarea id="comments" name="FuturePurchases" rows="4" placeholder="e.g., Looking for an analog synthesizer or a 5-string bass..."></textarea>
+        </div>
+
+        <div class="btn-group">
+            <button type="submit">Submit Response</button>
+            <button type="reset">Clear Form</button>
+        </div>
+    </form>
+    
+    <div id="status-message"></div>
+</div>
+
+<script>
+    const form = document.getElementById('musicSurveyForm');
+    const statusMessage = document.getElementById('status-message');
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault(); 
+        
+        statusMessage.style.color = 'var(--accent-color)';
+        statusMessage.textContent = 'Sending your musical preferences to our studio...';
+
+        const formData = new FormData(form);
+        const searchParams = new URLSearchParams();
+        
+        for (const pair of formData) {
+            searchParams.append(pair[0], pair[1]);
+        }
+
+        fetch(form.action, {
+            method: 'POST',
+            body: searchParams,
+            mode: 'no-cors', 
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            }
+        })
+        .then(() => {
+            statusMessage.style.color = '#5cb85c';
+            statusMessage.textContent = 'Rock on! Your response has been saved successfully.';
+            form.reset();
+        })
+        .catch(error => {
+            statusMessage.style.color = '#d9534f';
+            statusMessage.textContent = 'Connection error. Please check your network deployment settings.';
+            console.error('Error:', error);
+        });
+    });
+</script>
+
+</body>
+</html>
